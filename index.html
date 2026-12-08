@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>پت‌شاپ پنجول | تغذیه تخصصی، لوازم نگهداری و اسپا حیوانات خانگی</title>
   <meta name="description" content="پت‌شاپ پنجول؛ فروشگاه تخصصی غذای اورجینال، اکسسوری استاندارد و خدمات اسپا و مشاوره دامپزشکی سگ و گربه." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/AmirAbbasVafaee/persian-fonts-cdn@main/css/iran-yekan.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <!-- Announcement Bar -->
   <div class="announcement-bar">
     <div class="container announcement-inner">
@@ -82,7 +82,7 @@
     <!-- Hero Section -->
     <section class="hero" id="hero">
       <div class="container hero-grid">
-        <div class="hero-content">
+        <div class="hero-content" data-reveal>
           <div class="trust-pill">
             <span class="trust-dot" aria-hidden="true"></span>
             <span>انتخاب بیش از ۱۲,۰۰۰ سرپرست حیوان خانگی در ایران</span>
@@ -155,25 +155,25 @@
           </div>
         </div>
 
-        <div class="hero-visual">
+        <div class="hero-visual" data-reveal style="--reveal-delay: 120ms">
           <div class="hero-image-frame">
-            <img src="assets/hero-pets.jpg" alt="توله سگ گلدن رتریور و بچه گربه نارنجی کنار هم در پت‌شاپ پنجول" />
+            <img src="assets/hero-pets.jpg" alt="توله سگ گلدن رتریور و بچه گربه نارنجی کنار هم در پت‌شاپ پنجول" data-parallax="0.08" />
           </div>
 
           <div class="hero-meta-bar">
             <div class="meta-stat">
               <span class="meta-label">میانگین رضایت</span>
-              <strong>۴.۹ از ۵</strong>
+              <strong><span data-counter="4.9" data-decimals="1">۴.۹</span> از ۵</strong>
             </div>
             <div class="meta-divider" aria-hidden="true"></div>
             <div class="meta-stat">
               <span class="meta-label">نظرات تاییدشده</span>
-              <strong>+۳,۴۰۰ سرپرست</strong>
+              <strong>+<span data-counter="3400" data-decimals="0">۳,۴۰۰</span> سرپرست</strong>
             </div>
             <div class="meta-divider" aria-hidden="true"></div>
             <div class="meta-stat">
               <span class="meta-label">ارسال رایگان</span>
-              <strong>بالای ۱.۲ میلیون</strong>
+              <strong>بالای <span data-counter="1.2" data-decimals="1">۱.۲</span> میلیون</strong>
             </div>
           </div>
         </div>
@@ -183,7 +183,7 @@
     <!-- Pet Categories Section -->
     <section class="section categories-section" id="categories">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header" data-reveal>
           <div>
             <span class="section-kicker">دسته‌بندی تخصصی</span>
             <h2 class="section-title">انتخاب بر اساس نیاز پت شما</h2>
@@ -192,7 +192,7 @@
         </div>
 
         <div class="categories-grid">
-          <article class="category-card">
+          <article class="category-card spotlight-card" data-reveal style="--reveal-delay: 0ms">
             <span class="cat-icon accent-coral" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M10 5.172C10 3.782 8.423 2.679 6.5 3c-2.823.47-4.113 6.006-4 7 .08.703 1.725 1.722 3.656 1 1.261-.472 1.96-1.45 2.344-2.5"></path>
@@ -208,7 +208,7 @@
             <button type="button" class="btn btn-outline" data-category-jump="dog">مشاهده کالاها</button>
           </article>
 
-          <article class="category-card">
+          <article class="category-card spotlight-card" data-reveal style="--reveal-delay: 70ms">
             <span class="cat-icon accent-sage" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z"></path>
@@ -222,7 +222,7 @@
             <button type="button" class="btn btn-outline" data-category-jump="cat">مشاهده کالاها</button>
           </article>
 
-          <article class="category-card">
+          <article class="category-card spotlight-card" data-reveal style="--reveal-delay: 140ms">
             <span class="cat-icon accent-amber" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="9"></circle>
@@ -235,7 +235,7 @@
             <button type="button" class="btn btn-outline" data-category-jump="toys">مشاهده کالاها</button>
           </article>
 
-          <article class="category-card">
+          <article class="category-card spotlight-card" data-reveal style="--reveal-delay: 210ms">
             <span class="cat-icon accent-sage" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"></path>
@@ -253,7 +253,7 @@
     <!-- Featured Products Section -->
     <section class="section products-section" id="products">
       <div class="container">
-        <div class="section-header products-header">
+        <div class="section-header products-header" data-reveal>
           <div>
             <span class="section-kicker">فروشگاه آنلاین پنجول</span>
             <h2 class="section-title">برگزیده‌های این هفته</h2>
@@ -292,9 +292,9 @@
     <!-- Pet Spa & Services Section -->
     <section class="section services-section" id="services">
       <div class="container services-grid">
-        <div class="services-visual">
+        <div class="services-visual" data-reveal>
           <div class="service-image-wrap">
-            <img src="assets/service-grooming.jpg" alt="سگ سفید پودل شاداب پس از حمام و آرایش در سالن اسپا پنجول" />
+            <img src="assets/service-grooming.jpg" alt="سگ سفید پودل شاداب پس از حمام و آرایش در سالن اسپا پنجول" data-parallax="0.07" />
           </div>
           <div class="service-hours-bar">
             <span>ساعات پذیرش سالن اسپا</span>
@@ -302,7 +302,7 @@
           </div>
         </div>
 
-        <div class="services-content">
+        <div class="services-content" data-reveal style="--reveal-delay: 90ms">
           <span class="section-kicker">مراقبت تخصصی و آرامش‌بخش</span>
           <h2 class="section-title">سالن گرومینگ، اسپا و مشاوره دامپزشکی پنجول</h2>
           <p class="section-desc">
@@ -310,7 +310,7 @@
           </p>
 
           <div class="service-list">
-            <article class="service-item">
+            <article class="service-item spotlight-card">
               <div class="service-icon accent-coral" aria-hidden="true">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="6" cy="6" r="3"></circle>
@@ -326,7 +326,7 @@
               </div>
             </article>
 
-            <article class="service-item">
+            <article class="service-item spotlight-card">
               <div class="service-icon accent-sage" aria-hidden="true">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
@@ -338,7 +338,7 @@
               </div>
             </article>
 
-            <article class="service-item">
+            <article class="service-item spotlight-card">
               <div class="service-icon accent-amber" aria-hidden="true">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
@@ -367,7 +367,7 @@
     <!-- Promo Banner -->
     <section class="section promo-section">
       <div class="container">
-        <div class="promo-banner">
+        <div class="promo-banner" data-reveal>
           <div class="promo-text">
             <span class="promo-tag">اعتبار اولین سفارش</span>
             <h2>۲۰٪ تخفیف ویژه برای اولین خرید آنلاین شما</h2>
@@ -388,7 +388,7 @@
     <!-- Testimonials Section -->
     <section class="section testimonials-section" id="testimonials">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header" data-reveal>
           <div>
             <span class="section-kicker">تجربه سرپرستان</span>
             <h2 class="section-title">دیدگاه مشتریان درباره خدمات پنجول</h2>
@@ -396,7 +396,7 @@
         </div>
 
         <div class="testimonials-grid">
-          <article class="testimonial-card">
+          <article class="testimonial-card spotlight-card" data-reveal style="--reveal-delay: 0ms">
             <div class="stars" aria-label="امتیاز ۵ از ۵">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
               <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
@@ -416,7 +416,7 @@
             </div>
           </article>
 
-          <article class="testimonial-card">
+          <article class="testimonial-card spotlight-card" data-reveal style="--reveal-delay: 80ms">
             <div class="stars" aria-label="امتیاز ۵ از ۵">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
               <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
@@ -436,7 +436,7 @@
             </div>
           </article>
 
-          <article class="testimonial-card">
+          <article class="testimonial-card spotlight-card" data-reveal style="--reveal-delay: 160ms">
             <div class="stars" aria-label="امتیاز ۵ از ۵">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
               <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
@@ -462,7 +462,7 @@
     <!-- Newsletter & Contact -->
     <section class="section newsletter-section" id="contact">
       <div class="container newsletter-grid">
-        <div class="newsletter-info">
+        <div class="newsletter-info" data-reveal>
           <span class="section-kicker">باشگاه مشتریان پنجول</span>
           <h2>دریافت راهنمای فصلی مراقبت و کدهای تخفیف</h2>
           <p>ایمیل یا شماره موبایل خود را ثبت کنید تا نکات تخصصی نگهداری و پیشنهادهای دوره‌ای را دریافت نمایید.</p>
@@ -473,7 +473,7 @@
           <p class="form-feedback" id="newsletterFeedback" aria-live="polite"></p>
         </div>
 
-        <div class="contact-card">
+        <div class="contact-card" data-reveal style="--reveal-delay: 100ms">
           <h3>اطلاعات شعبه مرکزی</h3>
           <ul>
             <li>
