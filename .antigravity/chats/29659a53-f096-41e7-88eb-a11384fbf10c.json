@@ -88,6 +88,18 @@
       "created_at": "2026-12-08T21:37:36.442Z",
       "sender": "ios",
       "is_cancelled": false
+    },
+    {
+      "id": "b98d9e91-e740-4495-952e-3e2e551e76cf",
+      "role": "agent",
+      "content": "تغییرات درخواستی روی سایت اعمال شد:\n\n### تغییرات انجام‌شده\n- **فونت ایران یکان (`IranYekan`)**: لینک استایل‌شیت ایران یکان (`persian-fonts-cdn` روی jsDelivr با فایل‌های `woff2` تاییدشده) در [index.html](https://github.com/Psyell/first-project/blob/main/index.html) جایگزین شد و `font-family` بدنه در [styles.css](https://github.com/Psyell/first-project/blob/main/styles.css) به `\"IranYekan\"` تغییر یافت.\n- **افزایش ۵ پیکسلی بوردر رادیوس‌ها**: مقدار `--radius` در [styles.css](https://github.com/Psyell/first-project/blob/main/styles.css) از `7px` به `12px` افزایش یافت و همچنان با `corner-shape: squircle` برای انحنای نرم سبک iOS روی تمام المان‌ها اعمال شده است (ارتفاع ۱۷ پیکسلی دکمه‌ها و پالت ۳ رنگ اکسنت بدون اموجی حفظ شده‌اند).\n- **انیمیشن‌ها و افکت‌های مدرن اسکرول**:\n  - نوار پیشرفت اسکرول در بالای صفحه (`#scrollProgress`) هماهنگ با اسکرول کاربر در [script.js](https://github.com/Psyell/first-project/blob/main/script.js).\n  - ظاهرشدن تدریجی و پلکانی بخش‌ها و کارت‌ها (`[data-reveal]`) با `IntersectionObserver` همراه با افکت محوشدگی (`blur` به شفاف) و جابه‌جایی عمودی نرم، با پشتیبانی از `prefers-reduced-motion`.\n  - افکت پارالاکس نرم (`[data-parallax]`) روی تصاویر Hero و سالن اسپا با `requestAnimationFrame`.\n  - شمارنده متحرک آمارها (`[data-counter]`) در نوار آمار Hero با ارقام فارسی.\n  - هایلایت خودکار لینک بخش فعال در منوی هدر هنگام اسکرول (Scroll-Spy) و درخشش سطحی ملایم روی کارت‌ها (`.spotlight-card`) در حرکت نشانگر ماوس.\n\n### بررسی‌های انجام‌شده\n- دسترسی‌پذیری فونت‌های `IRANYekanWebRegular.woff2` و `IRANYekanWebBold.woff2` با `HTTP/2 200` تایید شد.\n- بررسی خودکار فایل‌های [index.html](https://github.com/Psyell/first-project/blob/main/index.html)، [styles.css](https://github.com/Psyell/first-project/blob/main/styles.css) و [script.js](https://github.com/Psyell/first-project/blob/main/script.js) نشان داد که فونت `IranYekan` فعال است، هیچ اموجی‌ای وجود ندارد، تمام `border-radius`ها برابر `12px` هستند، ۳۰ شناسه در جاوااسکریپت با HTML منطبق‌اند و `node --check` و دریافت `HTTP 200` برای همه فایل‌ها و تصاویر محلی با موفقیت انجام شد.\n\n### مشاهده پیش‌نمایش زنده\nhttps://antigravity.luch.dev/site/6904ec61-3d69-4188-9c90-c1744f4ec4da/d1dbecb418fd30ae974f75e7/",
+      "status": "completed",
+      "model": "auto",
+      "client_type": "gemini-bridge",
+      "parent_message_id": "a2a83634-0340-4ee9-b760-4a50bfee2813",
+      "created_at": "2026-12-08T21:39:32.871Z",
+      "sender": "macOS",
+      "is_cancelled": false
     }
   ]
 }
