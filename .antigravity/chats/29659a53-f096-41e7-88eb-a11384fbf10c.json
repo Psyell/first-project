@@ -52,6 +52,18 @@
       "created_at": "2026-12-08T21:28:13.921Z",
       "sender": "macOS",
       "is_cancelled": false
+    },
+    {
+      "id": "5d838505-60d0-4e84-a93f-3322e212dc0b",
+      "role": "user",
+      "content": "خیلی عالی شد فقط الان میخوام بوردر رادیو ها همشون 7 پیکسلی بشن و سبک رادیوس ios باشن و پالت رنگی 3 تا رنگ اکسنت باشه و دکمه ها  همه شون ارتفاعشون 17 پیکسلی باشه و اموجی ها حذف بشن و طراحیشو پخته تر انجام بدی انگار یه انسان برنامه نویس سینیور طراح حرفه ای ساخته باشتش",
+      "status": "pending",
+      "model": "gemini-4-hydrogen-high",
+      "client_type": "gemini-bridge",
+      "parent_message_id": null,
+      "created_at": "2026-12-08T21:31:27.335Z",
+      "sender": "ios",
+      "is_cancelled": false
     }
   ]
 }
