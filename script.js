@@ -4,6 +4,12 @@
   const FREE_SHIPPING_THRESHOLD = 1200000;
   const CART_STORAGE_KEY = "panjool_cart_v1";
 
+  const STAR_ICON_SVG =
+    '<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+
+  const CART_EMPTY_ICON_SVG =
+    '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>';
+
   const PRODUCTS = [
     {
       id: "dog-salmon-food",
@@ -151,6 +157,15 @@
   const toastContainer = document.getElementById("toastContainer");
 
   // Helpers
+  function escapeHtml(text) {
+    return String(text)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
   function toPersianDigits(value) {
     const persianDigits = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
     return String(value).replace(/\d/g, (digit) => persianDigits[Number(digit)]);
@@ -186,10 +201,10 @@
 
     setTimeout(() => {
       toast.style.opacity = "0";
-      toast.style.transform = "translateY(8px)";
-      toast.style.transition = "opacity 0.2s ease, transform 0.2s ease";
-      setTimeout(() => toast.remove(), 220);
-    }, 3000);
+      toast.style.transform = "translateY(6px)";
+      toast.style.transition = "opacity 0.18s ease, transform 0.18s ease";
+      setTimeout(() => toast.remove(), 200);
+    }, 2800);
   }
 
   // Render Products
@@ -215,7 +230,7 @@
     productsGrid.innerHTML = filtered
       .map((product) => {
         const badgeHtml = product.badge
-          ? `<span class="product-badge ${product.badgeType}">${product.badge}</span>`
+          ? `<span class="product-badge ${escapeHtml(product.badgeType)}">${escapeHtml(product.badge)}</span>`
           : "";
         const oldPriceHtml = product.oldPrice
           ? `<span class="old-price">${formatToman(product.oldPrice)}</span>`
@@ -224,23 +239,23 @@
         return `
           <article class="product-card">
             <div class="product-media">
-              <img src="${product.image}" alt="${product.title}" loading="lazy" />
+              <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.title)}" loading="lazy" />
               ${badgeHtml}
             </div>
             <div class="product-body">
               <div class="product-meta">
-                <span>${product.categoryLabel}</span>
-                <span class="product-rating">★ ${product.rating}</span>
+                <span>${escapeHtml(product.categoryLabel)}</span>
+                <span class="product-rating">${STAR_ICON_SVG}<span>${escapeHtml(product.rating)}</span></span>
               </div>
-              <h3 class="product-title">${product.title}</h3>
-              <p class="product-desc">${product.desc}</p>
+              <h3 class="product-title">${escapeHtml(product.title)}</h3>
+              <p class="product-desc">${escapeHtml(product.desc)}</p>
               <div class="product-footer">
                 <div class="product-price">
                   ${oldPriceHtml}
                   <strong>${formatToman(product.price)}</strong>
                 </div>
-                <button type="button" class="add-to-cart-btn" data-add-id="${product.id}">
-                  + افزودن به سبد
+                <button type="button" class="add-to-cart-btn" data-add-id="${escapeHtml(product.id)}">
+                  افزودن به سبد
                 </button>
               </div>
             </div>
@@ -264,7 +279,7 @@
 
     saveCart();
     renderCart();
-    showToast(`«${product.title}» به سبد خرید اضافه شد 🐾`);
+    showToast(`«${product.title}» به سبد خرید اضافه شد.`);
   }
 
   function updateCartQty(productId, delta) {
@@ -299,17 +314,17 @@
 
         return `
           <div class="cart-item">
-            <img src="${product.image}" alt="${product.title}" />
+            <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.title)}" />
             <div>
-              <h4 class="cart-item-title">${product.title}</h4>
+              <h4 class="cart-item-title">${escapeHtml(product.title)}</h4>
               <span class="cart-item-price">${formatToman(product.price)}</span>
               <div class="cart-item-controls">
                 <div class="qty-box">
-                  <button type="button" data-qty-id="${product.id}" data-delta="1" aria-label="افزایش تعداد">+</button>
+                  <button type="button" data-qty-id="${escapeHtml(product.id)}" data-delta="1" aria-label="افزایش تعداد">+</button>
                   <span>${toPersianDigits(item.qty)}</span>
-                  <button type="button" data-qty-id="${product.id}" data-delta="-1" aria-label="کاهش تعداد">−</button>
+                  <button type="button" data-qty-id="${escapeHtml(product.id)}" data-delta="-1" aria-label="کاهش تعداد">−</button>
                 </div>
-                <button type="button" class="remove-item-btn" data-remove-id="${product.id}">حذف</button>
+                <button type="button" class="remove-item-btn" data-remove-id="${escapeHtml(product.id)}">حذف</button>
               </div>
             </div>
           </div>
@@ -320,9 +335,9 @@
     if (!itemsHtml) {
       cartItemsContainer.innerHTML = `
         <div class="cart-empty">
-          <span>🛒</span>
-          <p>سبد خرید شما هنوز خالی است!</p>
-          <small>محصولات محبوب پت خود را از فروشگاه اضافه کنید.</small>
+          ${CART_EMPTY_ICON_SVG}
+          <p>سبد خرید شما هنوز خالی است</p>
+          <small>محصولات مورد نیاز پت خود را از فروشگاه انتخاب کنید.</small>
         </div>
       `;
     } else {
@@ -331,12 +346,11 @@
 
     cartSubtotal.textContent = formatToman(subtotal);
 
-    // Free shipping progress
     const progressPct = Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100));
     shippingProgressBar.style.width = `${progressPct}%`;
 
     if (subtotal >= FREE_SHIPPING_THRESHOLD) {
-      shippingProgressText.textContent = "تبریک! ارسال سفارش شما کاملاً رایگان شد 🎉";
+      shippingProgressText.textContent = "ارسال سفارش شما رایگان محاسبه می‌شود.";
     } else {
       const remaining = FREE_SHIPPING_THRESHOLD - subtotal;
       shippingProgressText.textContent = `${formatToman(remaining)} تا ارسال رایگان باقی مانده است`;
@@ -450,14 +464,14 @@
 
   checkoutBtn.addEventListener("click", () => {
     if (cart.length === 0) {
-      showToast("سبد خرید شما خالی است! ابتدا محصولی انتخاب کنید.");
+      showToast("سبد خرید شما خالی است؛ ابتدا محصولی انتخاب کنید.");
       return;
     }
     cart = [];
     saveCart();
     renderCart();
     closeCart();
-    showToast("سفارش شما با موفقیت ثبت شد! کد پیگیری به شماره شما ارسال می‌شود 🐾");
+    showToast("سفارش شما با موفقیت ثبت شد. جزئیات ارسال پیامک خواهد شد.");
   });
 
   openBookingBtns.forEach((btn) => {
@@ -485,7 +499,7 @@
 
     bookingForm.reset();
     closeBookingModal();
-    showToast(`نوبت «${serviceType}» برای ${petType} عزیز شما (${ownerName}) ثبت شد ✅`);
+    showToast(`درخواست «${serviceType}» برای ${petType} (${ownerName}) با موفقیت ثبت شد.`);
   });
 
   newsletterForm.addEventListener("submit", (event) => {
@@ -500,7 +514,7 @@
       return;
     }
 
-    newsletterFeedback.textContent = "عضویت شما با موفقیت انجام شد! کد تخفیف ۲۰٪ برایتان ارسال گردید 🎉";
+    newsletterFeedback.textContent = "عضویت شما با موفقیت ثبت شد. کد تخفیف ۲۰٪ برایتان ارسال گردید.";
     newsletterFeedback.className = "form-feedback success";
     newsletterInput.value = "";
   });
@@ -513,7 +527,7 @@
       } catch {
         // Fallback ignored if clipboard permission unavailable
       }
-      showToast(`کد تخفیف ${code} کپی شد!`);
+      showToast(`کد تخفیف ${code} در کلیپ‌بورد کپی شد.`);
     });
   });
 
