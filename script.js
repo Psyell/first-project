@@ -155,6 +155,12 @@
   const newsletterFeedback = document.getElementById("newsletterFeedback");
   const promoBtns = document.querySelectorAll("[data-code]");
   const toastContainer = document.getElementById("toastContainer");
+  const scrollProgress = document.getElementById("scrollProgress");
+  const parallaxItems = document.querySelectorAll("[data-parallax]");
+  const counterItems = document.querySelectorAll("[data-counter]");
+  const navLinks = Array.from(mainNav.querySelectorAll("a[href^='#']"));
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let revealObserver = null;
 
   // Helpers
   function escapeHtml(text) {
@@ -228,16 +234,17 @@
 
     productsEmptyState.hidden = true;
     productsGrid.innerHTML = filtered
-      .map((product) => {
+      .map((product, index) => {
         const badgeHtml = product.badge
           ? `<span class="product-badge ${escapeHtml(product.badgeType)}">${escapeHtml(product.badge)}</span>`
           : "";
         const oldPriceHtml = product.oldPrice
           ? `<span class="old-price">${formatToman(product.oldPrice)}</span>`
           : "";
+        const delayMs = Math.min(index, 7) * 55;
 
         return `
-          <article class="product-card">
+          <article class="product-card spotlight-card" data-reveal style="--reveal-delay: ${delayMs}ms">
             <div class="product-media">
               <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.title)}" loading="lazy" />
               ${badgeHtml}
@@ -263,6 +270,121 @@
         `;
       })
       .join("");
+
+    observeRevealElements(productsGrid.querySelectorAll("[data-reveal]"));
+  }
+
+  function observeRevealElements(elements) {
+    if (!elements || elements.length === 0) return;
+
+    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+      elements.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+
+    if (!revealObserver) {
+      revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -36px 0px" }
+      );
+    }
+
+    elements.forEach((el) => revealObserver.observe(el));
+  }
+
+  function animateCounter(el) {
+    const target = Number(el.dataset.counter);
+    const decimals = Number(el.dataset.decimals || 0);
+    if (!Number.isFinite(target)) return;
+
+    if (prefersReducedMotion) {
+      const text = decimals > 0 ? target.toFixed(decimals) : target.toLocaleString("en-US");
+      el.textContent = toPersianDigits(text);
+      return;
+    }
+
+    const duration = 950;
+    const startTime = performance.now();
+
+    function step(now) {
+      const progress = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = target * eased;
+      const formatted =
+        decimals > 0 ? current.toFixed(decimals) : Math.round(current).toLocaleString("en-US");
+      el.textContent = toPersianDigits(formatted);
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      }
+    }
+
+    requestAnimationFrame(step);
+  }
+
+  function initCounters() {
+    if (counterItems.length === 0) return;
+
+    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+      counterItems.forEach((el) => animateCounter(el));
+      return;
+    }
+
+    const counterObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            animateCounter(entry.target);
+            counterObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.35 }
+    );
+
+    counterItems.forEach((el) => counterObserver.observe(el));
+  }
+
+  function updateScrollEffects() {
+    const scrollY = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const scrollRatio = docHeight > 0 ? Math.min(1, Math.max(0, scrollY / docHeight)) : 0;
+
+    siteHeader.classList.toggle("scrolled", scrollY > 12);
+
+    if (scrollProgress) {
+      scrollProgress.style.transform = `scaleX(${scrollRatio})`;
+    }
+
+    if (!prefersReducedMotion) {
+      const viewportMid = window.innerHeight * 0.5;
+      parallaxItems.forEach((img) => {
+        const rect = img.getBoundingClientRect();
+        if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+        const speed = Number(img.dataset.parallax || 0.06);
+        const delta = (rect.top + rect.height * 0.5 - viewportMid) * speed;
+        img.style.transform = `scale(1.06) translate3d(0, ${delta.toFixed(2)}px, 0)`;
+      });
+    }
+
+    // Scroll-spy active section link
+    let activeId = "";
+    const triggerOffset = 140;
+    navLinks.forEach((link) => {
+      const section = document.querySelector(link.getAttribute("href"));
+      if (section && section.getBoundingClientRect().top <= triggerOffset) {
+        activeId = section.id;
+      }
+    });
+    navLinks.forEach((link) => {
+      link.classList.toggle("active", link.getAttribute("href") === `#${activeId}`);
+    });
   }
 
   // Cart Operations
@@ -398,8 +520,26 @@
   }
 
   // Event Listeners
-  window.addEventListener("scroll", () => {
-    siteHeader.classList.toggle("scrolled", window.scrollY > 12);
+  let scrollTicking = false;
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (scrollTicking) return;
+      scrollTicking = true;
+      requestAnimationFrame(() => {
+        updateScrollEffects();
+        scrollTicking = false;
+      });
+    },
+    { passive: true }
+  );
+
+  document.addEventListener("pointermove", (event) => {
+    const card = event.target.closest(".spotlight-card");
+    if (!card) return;
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty("--pointer-x", `${event.clientX - rect.left}px`);
+    card.style.setProperty("--pointer-y", `${event.clientY - rect.top}px`);
   });
 
   mobileMenuBtn.addEventListener("click", () => {
@@ -541,4 +681,7 @@
   // Initial Render
   renderProducts();
   renderCart();
+  observeRevealElements(document.querySelectorAll("[data-reveal]"));
+  initCounters();
+  updateScrollEffects();
 })();

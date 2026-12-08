@@ -19,8 +19,8 @@
   --accent-3: #c88a2b;
   --accent-3-tint: rgba(200, 138, 43, 0.12);
 
-  /* Unified iOS 7px Squircle Radius */
-  --radius: 7px;
+  /* Unified iOS 12px Squircle Radius (+5px) */
+  --radius: 12px;
 
   /* Architectural Shadows */
   --shadow-xs: 0 1px 2px rgba(22, 22, 24, 0.04);
@@ -43,7 +43,7 @@ html {
 
 body {
   margin: 0;
-  font-family: "Vazirmatn", -apple-system, BlinkMacSystemFont, Tahoma, sans-serif;
+  font-family: "IranYekan", -apple-system, BlinkMacSystemFont, Tahoma, sans-serif;
   background-color: var(--bg);
   color: var(--text);
   line-height: 1.7;
@@ -51,6 +51,87 @@ body {
   font-variant-numeric: tabular-nums;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Top Scroll Progress Indicator */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-2), var(--accent-1));
+  transform-origin: right center;
+  transform: scaleX(0);
+  z-index: 150;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Scroll Reveal Animations */
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0) scale(0.985);
+  filter: blur(4px);
+  transition:
+    opacity 0.65s var(--ease) var(--reveal-delay, 0ms),
+    transform 0.65s var(--ease) var(--reveal-delay, 0ms),
+    filter 0.65s var(--ease) var(--reveal-delay, 0ms);
+  will-change: opacity, transform, filter;
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
+}
+
+[data-parallax] {
+  transform: scale(1.06) translate3d(0, 0, 0);
+  will-change: transform;
+  transition: transform 0.12s linear;
+}
+
+/* Subtle Interactive Card Spotlight */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    320px circle at var(--pointer-x, 50%) var(--pointer-y, 50%),
+    rgba(217, 93, 57, 0.06),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.25s var(--ease);
+  pointer-events: none;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+
+  [data-parallax] {
+    transform: none;
+    transition: none;
+  }
+
+  .scroll-progress {
+    display: none;
+  }
 }
 
 img {
@@ -305,11 +386,37 @@ textarea:focus-visible {
   font-size: 0.88rem;
   font-weight: 500;
   color: var(--text-muted);
+  position: relative;
   transition: color 0.18s var(--ease);
 }
 
-.main-nav a:hover {
+.main-nav a::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 2px;
+  border-radius: var(--radius);
+  background: var(--accent-1);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.22s var(--ease);
+}
+
+.main-nav a:hover,
+.main-nav a.active {
   color: var(--text);
+}
+
+.main-nav a.active {
+  color: var(--accent-1);
+  font-weight: 700;
+}
+
+.main-nav a.active::after,
+.main-nav a:hover::after {
+  transform: scaleX(1);
 }
 
 .header-actions {
